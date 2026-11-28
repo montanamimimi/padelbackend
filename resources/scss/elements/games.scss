@@ -29,6 +29,7 @@
         border-radius: 4px;
         display: flex;
         margin-top: 20px;
+        position: relative;
 
         &__team {
 
@@ -72,7 +73,12 @@
             }            
         }
 
-
+        &__court {
+            position: absolute;
+            top: -20px;
+            right: 0;
+            font-size: 12px;
+        }
 
         &__delete {
             font-size: 12px;

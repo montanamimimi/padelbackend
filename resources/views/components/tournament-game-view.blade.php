@@ -1,6 +1,8 @@
 @if ($mode === 'view')
-    <div class="game">                
-        
+    <div class="game" data-id="{{$game->id}}">                
+        <div class="game__court">
+            Court {{ $game->court }}
+        </div>
         <div class="game__team game__team--left">            
             <div class="game__player game__player--left">{{ $game->side1Player1->player->name }}</div>
             @if($showRating)

@@ -33,4 +33,9 @@ class Tournament extends Model
     {
         return $this->hasMany(TournamentPhoto::class);
     }    
+
+    public function games(): HasMany
+    {
+        return $this->hasMany(TournamentGame::class);
+    }
 }

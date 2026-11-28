@@ -34,7 +34,8 @@ class BaseTournamentPage extends Component
             ->get();
 
             $this->tournamentGames = TournamentGame::where('tournament_id', $tournament->id)                                        
-                                        ->orderBy('id')
+                                        ->orderBy('round')
+                                        ->orderBy('court')
                                         ->get();
 
             $this->populateLeaderboard();        

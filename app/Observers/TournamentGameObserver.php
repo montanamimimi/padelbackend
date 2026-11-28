@@ -14,9 +14,9 @@ class TournamentGameObserver
         app(RatingService::class)->updateForGame($game);
     }
 
-    public function updated(TournamentGame $game)
-    {        
-        Log::debug('GAME UPDATED');
-       app(RatingService::class)->updateForGames($game);
-    }
+    // public function updated(TournamentGame $game)
+    // {        
+    //     Log::debug('GAME UPDATED');
+    //    app(RatingService::class)->updateForGames($game);
+    // }
 }

@@ -24,7 +24,7 @@
                     </div>                       
                 </div>                
             @foreach ( $leaderboard as $key => $item )
-                <div class="leaderboard__item">
+                <a href="{{ route('players.show', $item['id']) }}" class="leaderboard__item">
                     <div>{{ $key + 1}}. {{ $item['name'] }}</div>
                     <div class="leaderboard__scores">
                         <div>
@@ -32,7 +32,7 @@
                         </div>      
                         <div>{{ $item['score'] }}</div>      
                     </div>                       
-                </div>
+                </a>
             @endforeach
             </div>
         </div>

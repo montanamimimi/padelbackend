@@ -9,7 +9,7 @@ class PlayerController extends Controller
 {
 
     public function index() {
-        return Player::all();
+        return Player::with('latestRating')->get();
     }
 
     public function create(Request $request) {

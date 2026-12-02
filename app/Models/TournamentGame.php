@@ -19,6 +19,7 @@ class TournamentGame extends Model
         'id',
         'tournament_id',
         'round',
+        'court',
         'side1_player1_id',
         'side1_player2_id',
         'side2_player1_id',

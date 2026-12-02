@@ -5,6 +5,7 @@ namespace App\Livewire\Tournaments;
 use Livewire\Component;
 use App\Models\Tournament;
 use App\Models\TournamentPlayer;
+use App\Models\PlayerRatingHistory;
 use App\Models\TournamentGame;
 
 class BaseTournamentPage extends Component
@@ -47,6 +48,7 @@ class BaseTournamentPage extends Component
     protected function populateLeaderboard() {
 
         $arr = [];
+       
         $this->leaderboard = [];
 
         foreach ($this->tournamentPlayers as $player) {
@@ -59,6 +61,7 @@ class BaseTournamentPage extends Component
         }        
 
         foreach ($this->tournamentGames as $game) {
+
             $arr[$game->side1_player1_id]['score'] += $game->side_1_score;
             $arr[$game->side1_player2_id]['score'] += $game->side_1_score;
             $arr[$game->side2_player1_id]['score'] += $game->side_2_score;
@@ -90,6 +93,7 @@ class BaseTournamentPage extends Component
                 'win' => $arr[$player->id]['win'],
                 'tie' => $arr[$player->id]['tie'],
                 'loss' => $arr[$player->id]['loss'],
+                'id' => $player->player_id
             ]);
         }       
 

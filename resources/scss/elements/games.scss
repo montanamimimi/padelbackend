@@ -51,6 +51,19 @@
             }
         }
 
+        &__rating {
+            font-size: 12px;
+            font-weight: 600;
+
+            &--green {
+                color: $green;
+            }
+
+            &--red {
+                color: $red;
+            }
+        }
+
         &__score {
             position: absolute;
             background-color: black;

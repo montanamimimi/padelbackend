@@ -28,8 +28,7 @@
                     :game="$this->openedRating->tournamentGame"
                     :tournament="$this->openedRating->tournamentGame->tournament"
                     :show-delete="false"
-                    :show-edit="false"  
-                    :show-rating="true"
+                    :show-edit="false"
                 />        
             </div> 
         </div>

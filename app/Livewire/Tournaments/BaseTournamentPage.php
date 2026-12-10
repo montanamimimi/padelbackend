@@ -16,6 +16,7 @@ class BaseTournamentPage extends Component
     public $tournamentGames;
     public $leaderboard = [];
     public $finished;
+    public $pairing;
 
     public string $mode = 'view';
 
@@ -27,6 +28,18 @@ class BaseTournamentPage extends Component
         if (!$tournament) {
             $this->mode = 'create';
         } else {           
+
+            switch ($tournament->pairing_mode) {
+                case 1:
+                    $this->pairing = "1-3 and 2-4";
+                    break;
+                case 2:
+                    $this->pairing = "1-4 and 2-3";
+                    break;
+                case 3:
+                    $this->pairing = "1-2 and 2-3";
+                    break;
+            }
             $this->finished = $this->tournament->finished;
 
             $this->tournamentPlayers = TournamentPlayer::with('player')

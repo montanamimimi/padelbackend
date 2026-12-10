@@ -23,6 +23,8 @@ class Tournament extends Model
         'started',
         'finished',
         'mixer',
+        'pairing_mode',
+        'first_round_by_rating',
     ];
 
     protected $casts = [

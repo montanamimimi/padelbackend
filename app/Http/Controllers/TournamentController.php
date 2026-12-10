@@ -28,6 +28,8 @@ class TournamentController extends Controller
             'finished' => ['required', 'boolean'],
             'courts' => ['required', 'integer', 'min:1'],
             'points' => ['required', 'integer', 'min:1'],
+            'pairing_mode' => ['required', 'integer', 'min:1'],
+            'first_round_by_rating' => ['required', 'boolean'],
         ]);
 
         $validated['user_id'] = Auth::user()->id;

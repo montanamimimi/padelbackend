@@ -21,10 +21,11 @@ class TournamentGameView extends Component
 
     public function render(): View
     {
-        $p1Rating =  $this->game->playerRatings->firstWhere('player_id', $this->game->side1Player1->player->id);
-        $p2Rating =  $this->game->playerRatings->firstWhere('player_id', $this->game->side1Player2->player->id);
-        $p3Rating =  $this->game->playerRatings->firstWhere('player_id', $this->game->side2Player1->player->id);
-        $p4Rating =  $this->game->playerRatings->firstWhere('player_id', $this->game->side2Player2->player->id);
+        
+        $p1Rating = $this->game->playerRatings->firstWhere('player_id', $this->game->side1Player1->player->id);
+        $p2Rating = $this->game->playerRatings->firstWhere('player_id', $this->game->side1Player2->player->id);
+        $p3Rating = $this->game->playerRatings->firstWhere('player_id', $this->game->side2Player1->player->id);
+        $p4Rating = $this->game->playerRatings->firstWhere('player_id', $this->game->side2Player2->player->id);
        
         return view('components.tournament-game-view', 
             [

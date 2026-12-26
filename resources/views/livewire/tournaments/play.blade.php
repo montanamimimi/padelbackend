@@ -1,12 +1,5 @@
 <div>
 
-    <x-tournament-game-view
-        :players="$tournamentPlayers"       
-        :tournament="$tournament"     
-        save-event="addTournamentGame"   
-        mode="edit"       
-    />
-
     @if($error)
         <div class="text-red-800 mt-6">Something wrong</div>
     @endif    
@@ -17,14 +10,13 @@
             @if ($key === 0 || $game->round !== $tournamentGames[$key - 1]->round)
                 <div class="round">
                 <h4>Round {{ $game->round + 1 }}</h4>
-            @endif            
+            @endif     
                 <x-tournament-game-view
                     :players="$tournamentPlayers"
                     :game="$game"
                     :tournament="$tournament"
-                    :show-delete="$key === $tournamentGames->count() - 1"     
-                    :show-edit="true"  
-                    save-event="deleteGame"   
+                    :show-delete="false"
+                    :show-edit="false"  
                 />    
             @if ($key === $tournamentGames->count() - 1 ||
                 $game->round !== $tournamentGames[$key + 1]->round)
